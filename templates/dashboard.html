@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{# Heredamos la estructura base #}
+
+{% block title %}Panel de control{% endblock %}
+{# Título de la pestaña #}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <h2 class="mb-4">Panel de Control</h2>
+    {# Título principal del dashboard #}
+
+    <div class="row">
+
+        <!-- Tarjeta de productos -->
+        <div class="col-md-4 mb-3">
+            <div class="card shadow-sm">
+                <div class="card-body text-center">
+                    <h4>Productos</h4>
+                    <p>Gestionar inventario, stock y precios</p>
+                    <a href="{{ url_for('productos') }}" class="btn btn-primary">
+                        Ir a productos
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tarjeta de proveedores -->
+        <div class="col-md-4 mb-3">
+            <div class="card shadow-sm">
+                <div class="card-body text-center">
+                    <h4>Proveedores</h4>
+                    <p>Ver y administrar proveedores</p>
+                    <a href="{{ url_for('proveedores') }}" class="btn btn-primary">
+                        Ir a proveedores
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tarjeta de estadísticas -->
+        <div class="col-md-4 mb-3">
+            <div class="card shadow-sm">
+                <div class="card-body text-center">
+                    <h4>Estadísticas</h4>
+                    <p>Ver cifras y datos (próximamente)</p>
+                    <a href="{{ url_for('estadisticas') }}" class="btn btn-primary">
+                        Ver estadísticas
+                    </a>
+
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

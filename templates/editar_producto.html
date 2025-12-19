@@ -1,0 +1,106 @@
+{% extends "base.html" %}
+<!--
+    Heredamos toda la estructura visual desde base.html
+    (menú, encabezado, contenedor, estilos…)
+-->
+
+{% block title %}Editar producto{% endblock %}
+<!--
+    Cambia el título de la pestaña del navegador.
+-->
+
+{% block content %}
+<!--
+    Todo el contenido de esta página se insertará dentro del bloque
+    "content" de base.html.
+-->
+
+<h2 class="mb-4">Editar producto</h2>
+
+<!-- ------------------------------------------------ -->
+<!-- FORMULARIO DE EDICIÓN DE PRODUCTO -->
+<!-- ------------------------------------------------ -->
+<form action="{{ url_for('editar_producto', id=producto.id) }}" method="POST">
+    <!--
+        action: enviamos los datos a la ruta editar_producto con el ID del producto.
+        method="POST": enviamos cambios al servidor.
+    -->
+
+    <!-- NOMBRE DEL PRODUCTO -->
+    <div class="mb-3">
+        <label class="form-label">Nombre del producto</label>
+        <input type="text"
+               name="nombre"
+               class="form-control"
+               value="{{ producto.nombre }}"
+               required>
+        <!-- value="{{ producto.nombre }}" precarga el valor actual -->
+    </div>
+
+    <!-- DESCRIPCIÓN -->
+    <div class="mb-3">
+        <label class="form-label">Descripción</label>
+        <textarea name="descripcion" class="form-control">{{ producto.descripcion }}</textarea>
+        <!-- El texto entre las etiquetas muestra la descripción actual -->
+    </div>
+
+    <!-- PRECIO -->
+    <div class="mb-3">
+        <label class="form-label">Precio (€)</label>
+        <input type="number"
+               name="precio"
+               class="form-control"
+               step="0.01"
+               value="{{ producto.precio }}"
+               required>
+    </div>
+
+    <!-- STOCK -->
+    <div class="mb-3">
+        <label class="form-label">Stock</label>
+        <input type="number"
+               name="stock"
+               class="form-control"
+               min="0"
+               value="{{ producto.stock }}"
+               required>
+    </div>
+
+    <!-- UBICACIÓN -->
+    <div class="mb-3">
+        <label class="form-label">Ubicación</label>
+        <input type="text"
+               name="ubicacion"
+               class="form-control"
+               value="{{ producto.ubicacion }}">
+    </div>
+
+    <!-- PROVEEDOR -->
+    <div class="mb-3">
+        <label class="form-label">Proveedor</label>
+        <select name="proveedor_id" class="form-select">
+            <option value="">-- Seleccionar proveedor --</option>
+
+            <!--
+                Recorremos todos los proveedores disponibles.
+                Marcamos como "selected" el proveedor actual del producto.
+            -->
+            {% for prov in proveedores %}
+                <option value="{{ prov.id }}"
+                    {% if prov.id == producto.proveedor_id %}
+                        selected
+                    {% endif %}
+                >
+                    {{ prov.nombre_empresa }}
+                </option>
+            {% endfor %}
+        </select>
+    </div>
+
+    <!-- BOTONES -->
+    <button type="submit" class="btn btn-primary">Guardar cambios</button>
+    <a href="{{ url_for('productos') }}" class="btn btn-secondary">Cancelar</a>
+
+</form>
+
+{% endblock %}

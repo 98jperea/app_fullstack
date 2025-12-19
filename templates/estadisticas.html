@@ -1,0 +1,45 @@
+{# Indicamos que esta plantilla hereda la estructura de base.html #}
+{% extends "base.html" %}
+
+{# Definimos el título que aparecerá en la pestaña del navegador #}
+{% block title %}Estadísticas{% endblock %}
+
+{# Inicio del bloque de contenido principal de la página #}
+{% block content %}
+
+<!-- Contenedor principal con margen superior -->
+<div class="container mt-4">
+
+    <!-- Título grande de la página -->
+    <h2 class="mb-4">Estadísticas del sistema</h2>
+
+    <!-- Fila que contendrá las tarjetas de estadísticas -->
+    <div class="row">
+
+        <!-- Tarjeta: Total de productos -->
+        <div class="col-md-4"> <!-- Columna de ancho 4/12 -->
+            <div class="card shadow-sm"> <!-- Tarjeta con sombra -->
+                <div class="card-body text-center"> <!-- Contenido centrado -->
+                    <h4>Total de productos</h4> <!-- Título de la tarjeta -->
+                    <!-- Número dinámico que viene desde Flask -->
+                    <p class="display-5">{{ total_productos }}</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tarjeta: Total de proveedores -->
+        <div class="col-md-4"> <!-- Columna de ancho 4/12 -->
+            <div class="card shadow-sm"> <!-- Tarjeta con sombra -->
+                <div class="card-body text-center"> <!-- Contenido centrado -->
+                    <h4>Total de proveedores</h4> <!-- Título de la tarjeta -->
+                    <!-- Número dinámico que viene desde Flask -->
+                    <p class="display-5">{{ total_proveedores }}</p>
+                </div>
+            </div>
+        </div>
+
+    </div> <!-- Fin de la fila -->
+</div> <!-- Fin del contenedor -->
+
+{# Fin del bloque de contenido #}
+{% endblock %}

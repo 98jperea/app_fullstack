@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <!-- El título cambia dependiendo de cada plantilla que extienda este archivo -->
+    <title>{% block title %}Empresa de Suministros{% endblock %}</title>
+
+    <!-- BOOTSTRAP -->
+    <!-- Cargamos Bootstrap desde CDN para darle estilo moderno a la app.
+         Esto nos permite usar clases como "btn", "container", "card", etc. -->
+    <link 
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" 
+        rel="stylesheet">
+
+    <style>
+        /* Color de fondo general de la página */
+        body { background-color: #f4f4f4; }
+
+        /* Margen inferior para separar la barra del contenido */
+        .navbar { margin-bottom: 20px; }
+    </style>
+</head>
+
+<body>
+
+<!-- --------------------------------------------------------- -->
+<!-- BARRA DE NAVEGACIÓN (NAVBAR) -->
+<!-- --------------------------------------------------------- -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <div class="container-fluid">
+
+        <!-- Logotipo / Enlace al dashboard -->
+        <a class="navbar-brand" href="{{ url_for('dashboard') }}">Suministros</a>
+
+        <!-- Contenido del menú -->
+        <div class="collapse navbar-collapse">
+
+            <!-- Lista de enlaces a secciones internas -->
+            <ul class="navbar-nav me-auto">
+
+                <!-- Enlace al Dashboard -->
+                <li class="nav-item">
+                    <a class="nav-link" href="{{ url_for('dashboard') }}">Dashboard</a>
+                </li>
+
+                <!-- Enlace a Gestión de Productos -->
+                <li class="nav-item">
+                    <a class="nav-link" href="{{ url_for('productos') }}">Productos</a>
+                </li>
+
+                <!-- Enlace a Gestión de Proveedores -->
+                <li class="nav-item">
+                    <a class="nav-link" href="{{ url_for('proveedores') }}">Proveedores</a>
+                </li>
+
+            </ul>
+
+            <!-- Si el usuario está logueado mostramos su nombre y el botón de salir -->
+            {% if current_user.is_authenticated %}
+
+                <!-- Nombre del usuario logueado aparece en la esquina -->
+                <span class="navbar-text me-3 text-white">
+                    {{ current_user.nombre }}
+                </span>
+
+                <!-- Botón para cerrar sesión -->
+                <a href="{{ url_for('logout') }}" class="btn btn-outline-light">
+                    Salir
+                </a>
+
+            {% endif %}
+        </div>
+    </div>
+</nav>
+
+<!-- --------------------------------------------------------- -->
+<!-- CONTENIDO CAMBIANTE DE CADA PÁGINA -->
+<!-- --------------------------------------------------------- -->
+<div class="container">
+    <!-- Este bloque se reemplaza desde las otras plantillas -->
+    {% block content %}{% endblock %}
+</div>
+
+</body>
+</html>

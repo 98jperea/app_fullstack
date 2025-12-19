@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+<!--
+    Esta plantilla hereda toda la estructura visual desde base.html:
+    menú, estilos y contenedor principal.
+-->
+
+{% block title %}Crear producto{% endblock %}
+<!--
+    Título específico de esta pantalla.
+-->
+
+{% block content %}
+<!--
+    Todo lo que pongas aquí aparecerá dentro del <div class="container"> de base.html.
+-->
+
+<h2 class="mb-4">Crear producto</h2>
+
+<!-- ------------------------------------------------ -->
+<!-- FORMULARIO DE CREACIÓN DE PRODUCTO -->
+<!-- ------------------------------------------------ -->
+<form action="{{ url_for('crear_producto') }}" method="POST">
+    <!--
+        method="POST" → enviamos los datos al servidor.
+        action → la ruta encargada de procesar este formulario.
+    -->
+
+    <!-- NOMBRE DEL PRODUCTO -->
+    <div class="mb-3">
+        <label class="form-label">Nombre del producto</label>
+        <input type="text" name="nombre" class="form-control" required>
+        <!-- required → obliga a escribir algo -->
+    </div>
+
+    <!-- DESCRIPCIÓN -->
+    <div class="mb-3">
+        <label class="form-label">Descripción</label>
+        <textarea name="descripcion" class="form-control"></textarea>
+    </div>
+
+    <!-- PRECIO -->
+    <div class="mb-3">
+        <label class="form-label">Precio (€)</label>
+        <input type="number" name="precio" class="form-control" step="0.01" required>
+        <!-- step="0.01" permite decimales -->
+    </div>
+
+    <!-- STOCK (Unidades disponibles) -->
+    <div class="mb-3">
+        <label class="form-label">Stock</label>
+        <input type="number" name="stock" class="form-control" min="0" required>
+    </div>
+
+    <!-- UBICACIÓN DEL PRODUCTO -->
+    <div class="mb-3">
+        <label class="form-label">Ubicación</label>
+        <input type="text" name="ubicacion" class="form-control">
+    </div>
+
+    <!-- PROVEEDOR (lista desplegable) -->
+    <div class="mb-3">
+        <label class="form-label">Proveedor</label>
+        <select name="proveedor_id" class="form-select">
+            <option value="">-- Seleccionar proveedor --</option>
+
+            <!--
+                Este bucle carga TODOS los proveedores desde la base de datos.
+                Lo enviamos desde la ruta en app.py.
+            -->
+            {% for prov in proveedores %}
+                <option value="{{ prov.id }}">{{ prov.nombre_empresa }}</option>
+            {% endfor %}
+        </select>
+    </div>
+
+    <!-- BOTONES -->
+    <button type="submit" class="btn btn-primary">Crear producto</button>
+    <a href="{{ url_for('productos') }}" class="btn btn-secondary">Cancelar</a>
+
+</form>
+
+{% endblock %}

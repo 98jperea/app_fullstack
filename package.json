@@ -1,0 +1,12 @@
+{
+  "name": "empresa_suministros",
+  "version": "1.0.0",
+  "description": "<!--README.md es para explicar y documentar el proyecto de forma clara y accesible-->\r # Sistema de Gestión de Productos y Proveedores",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC"
+}

@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+<!--
+    Heredamos la estructura de base.html:
+    menú, estilos, contenedor…
+-->
+
+{% block title %}Editar proveedor{% endblock %}
+<!--
+    Cambiamos el título de la página para esta vista.
+-->
+
+{% block content %}
+<!--
+    Todo lo que pongamos aquí se mostrará dentro del <div class="container">
+    definido en base.html.
+-->
+
+<h2 class="mb-4">Editar proveedor</h2>
+
+<!-- -------------------------------------------------------- -->
+<!-- FORMULARIO DE EDICIÓN DE PROVEEDOR -->
+<!-- -------------------------------------------------------- -->
+<form action="{{ url_for('editar_proveedor', id=proveedor.id) }}" method="POST">
+    <!--
+        action: enviamos datos POST a la ruta editar_proveedor del backend.
+        Incluye el ID del proveedor para saber cuál modificar.
+    -->
+
+    <!-- NOMBRE DE LA EMPRESA -->
+    <div class="mb-3">
+        <label class="form-label">Nombre de la empresa</label>
+        <input type="text"
+               name="nombre_empresa"
+               class="form-control"
+               value="{{ proveedor.nombre_empresa }}"
+               required>
+        <!-- value precarga el valor actual -->
+    </div>
+
+    <!-- TELÉFONO -->
+    <div class="mb-3">
+        <label class="form-label">Teléfono</label>
+        <input type="text"
+               name="telefono"
+               class="form-control"
+               value="{{ proveedor.telefono }}">
+    </div>
+
+    <!-- EMAIL -->
+    <div class="mb-3">
+        <label class="form-label">Email</label>
+        <input type="email"
+               name="email"
+               class="form-control"
+               value="{{ proveedor.email }}">
+    </div>
+
+    <!-- DIRECCIÓN -->
+    <div class="mb-3">
+        <label class="form-label">Dirección</label>
+        <input type="text"
+               name="direccion"
+               class="form-control"
+               value="{{ proveedor.direccion }}">
+    </div>
+
+    <!-- CIF -->
+    <div class="mb-3">
+        <label class="form-label">CIF</label>
+        <input type="text"
+               name="cif"
+               class="form-control"
+               value="{{ proveedor.cif }}">
+    </div>
+
+    <!-- BOTONES -->
+    <button type="submit" class="btn btn-primary">Guardar cambios</button>
+    <a href="{{ url_for('proveedores') }}" class="btn btn-secondary">Cancelar</a>
+
+</form>
+
+{% endblock %}

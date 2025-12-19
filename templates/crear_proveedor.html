@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+<!--
+    Esta plantilla hereda toda la estructura visual desde base.html.
+    Así no repetimos el menú, estilos ni contenedor.
+-->
+
+{% block title %}Crear proveedor{% endblock %}
+<!--
+    Título específico de esta pantalla.
+-->
+
+{% block content %}
+<!--
+    El contenido de esta sección se insertará
+    dentro del bloque "content" de base.html.
+-->
+
+<h2 class="mb-4">Crear proveedor</h2>
+
+<!-- ------------------------------------------------------------ -->
+<!-- FORMULARIO PARA CREAR UN PROVEEDOR -->
+<!-- ------------------------------------------------------------ -->
+<form action="{{ url_for('crear_proveedor') }}" method="POST">
+    <!--
+        action = ruta encargada de crear el proveedor.
+        method="POST" = enviamos datos al servidor.
+    -->
+
+    <!-- NOMBRE DE LA EMPRESA -->
+    <div class="mb-3">
+        <label class="form-label">Nombre de la empresa</label>
+        <input type="text" name="nombre_empresa" class="form-control" required>
+        <!-- required = campo obligatorio -->
+    </div>
+
+    <!-- TELÉFONO -->
+    <div class="mb-3">
+        <label class="form-label">Teléfono</label>
+        <input type="text" name="telefono" class="form-control">
+    </div>
+
+    <!-- EMAIL -->
+    <div class="mb-3">
+        <label class="form-label">Email</label>
+        <input type="email" name="email" class="form-control">
+    </div>
+
+    <!-- DIRECCIÓN -->
+    <div class="mb-3">
+        <label class="form-label">Dirección</label>
+        <input type="text" name="direccion" class="form-control">
+    </div>
+
+    <!-- CIF -->
+    <div class="mb-3">
+        <label class="form-label">CIF</label>
+        <input type="text" name="cif" class="form-control">
+    </div>
+
+    <!-- BOTONES -->
+    <button type="submit" class="btn btn-primary">Crear proveedor</button>
+    <a href="{{ url_for('proveedores') }}" class="btn btn-secondary">Cancelar</a>
+
+</form>
+
+{% endblock %}

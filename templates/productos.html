@@ -1,0 +1,97 @@
+{% extends "base.html" %}
+<!--
+    Como siempre, esta plantilla HEREDA de base.html.
+    Así reutilizamos el menú, los estilos y la estructura principal.
+-->
+
+{% block title %}Productos{% endblock %}
+<!--
+    Cambiamos el título de la pestaña del navegador para esta vista.
+-->
+
+{% block content %}
+<!--
+    Todo el contenido que coloquemos aquí aparecerá dentro del contenedor
+    definido en base.html.
+-->
+
+<h2 class="mb-4">Productos</h2>
+<!-- Título principal de la página -->
+
+<!-- Botón para crear un nuevo producto -->
+{% if current_user.rol == "admin" %}
+    <a href="{{ url_for('crear_producto') }}" class="btn btn-success mb-3">+ Crear producto</a>
+{% endif %}
+
+
+<!-- ------------------------------------------------------ -->
+<!-- TABLA DE LISTADO DE PRODUCTOS -->
+<!-- ------------------------------------------------------ -->
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Nombre</th>
+            <th>Stock</th>
+            <th>Proveedor</th>
+            <th>Color</th>
+            <th>Categoría</th>
+            <th>Precio_compra</th>
+            <th>Precio_venta</th>
+            <th>Stock_minimo</th>
+            <th>Stock_maximo</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        <!--
+            Recorremos la lista de productos recibida desde app.py.
+            'productos' es el nombre de la variable que enviaremos desde la ruta.
+        -->
+        {% for p in productos %}
+        <tr 
+            {% if p.stock < 10 %}
+                class="table-danger"   <!-- rojo -->
+            {% elif p.stock > 90 %}
+                class="table-warning"  <!-- amarillo -->
+            {% endif %}
+        >
+
+            <!--
+                Si el stock es menor de 10 unidades,
+                marcamos la fila en rojo usando "table-danger".
+                Esto sirve como ALERTA VISUAL.
+            -->
+
+            <td>{{ p.id }}</td>
+            <!-- ID del producto -->
+
+            <td>{{ p.nombre }}</td>
+            <!-- Nombre del producto -->
+
+            <td>{{ p.stock }}</td>
+            <!-- Stock actual (cantidad disponible) -->
+
+            <td>
+                <!-- Nombre del proveedor, si existe -->
+                {{ p.proveedor.nombre_empresa if p.proveedor else "-" }}
+            </td>
+
+            <td>
+                {% if current_user.rol == "admin" %}
+                    <a href="{{ url_for('editar_producto', id=p.id) }}" class="btn btn-primary btn-sm">Editar</a>
+                    <a href="{{ url_for('eliminar_producto', id=p.id) }}" class="btn btn-danger btn-sm">Eliminar</a>
+                {% else %}
+                    <span class="text-muted">Sin permisos</span>
+                {% endif %}
+
+            </td>
+        </tr>
+
+        {% endfor %}
+    </tbody>
+</table>
+
+{% endblock %}
+<!-- Fin del contenido -->

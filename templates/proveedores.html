@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+<!--
+    Esta plantilla hereda de base.html, así mantenemos el menú, estilos
+    y estructura general sin repetir código.
+-->
+
+{% block title %}Proveedores{% endblock %}
+<!--
+    Cambia el título de la pestaña del navegador para esta vista concreta.
+-->
+
+{% block content %}
+<!--
+    Todo lo que coloquemos aquí aparecerá dentro del <div class="container">
+    definido en base.html.
+-->
+
+<h2 class="mb-4">Proveedores</h2>
+<!-- Título principal de la página -->
+
+<!-- Botón que lleva al formulario de creación de proveedor -->
+{% if current_user.rol == "admin" %}
+    <a href="{{ url_for('crear_proveedor') }}" class="btn btn-success mb-3">+ Crear proveedor</a>
+{% endif %}
+
+
+<!-- ------------------------------------------------------ -->
+<!-- TABLA DE LISTADO DE PROVEEDORES -->
+<!-- ------------------------------------------------------ -->
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Empresa</th>
+            <th>Email</th>
+            <th>CIF</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+
+    <tbody>
+
+        <!-- Recorremos la lista de proveedores recibida desde app.py -->
+        {% for prov in proveedores %}
+        <tr>
+            <td>{{ prov.id }}</td>
+            <!-- Identificador único del proveedor -->
+
+            <td>{{ prov.nombre_empresa }}</td>
+            <!-- Nombre de la empresa -->
+
+            <td>{{ prov.email }}</td>
+            <!-- Email de contacto -->
+
+            <td>{{ prov.cif }}</td>
+            <!-- CIF de la empresa -->
+
+            <td>
+            {% if current_user.rol == "admin" %}
+                <a href="{{ url_for('editar_proveedor', id=prov.id) }}" class="btn btn-primary btn-sm">Editar</a>
+                <a href="{{ url_for('eliminar_proveedor', id=prov.id) }}" class="btn btn-danger btn-sm">Eliminar</a>
+            {% else %}
+                <span class="text-muted">Sin permisos</span>
+            {% endif %}
+
+            </td>
+        </tr>
+        {% endfor %}
+
+    </tbody>
+</table>
+
+{% endblock %}

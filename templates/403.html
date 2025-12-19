@@ -1,0 +1,27 @@
+<!-- Página de error 403 -->
+{% extends "base.html" %}
+{# Esta plantilla usa la estructura base definida en base.html (navbar y estilos generales) #}
+
+{% block title %}Acceso prohibido{% endblock %}
+{# Título de la pestaña del navegador cuando se muestra este error #}
+
+{% block content %}
+{# Contenido propio de esta página de error #}
+
+<div class="text-center mt-5">
+    {# Centra el contenido y añade un margen superior para bajarlo un poco #}
+
+    <h1 class="display-4 text-danger">403</h1>
+    {# Muestra en grande el número del error con color rojo #}
+
+    <p class="lead">No tienes permiso para acceder a esta página.</p>
+    {# Texto explicativo para el usuario #}
+
+    <a href="{{ url_for('dashboard') }}" class="btn btn-primary">
+        Volver al panel
+    </a>
+    {# Botón que redirige al panel principal del usuario #}
+</div>
+
+{% endblock %}
+{# Fin del bloque de contenido #}

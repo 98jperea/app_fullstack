@@ -1,0 +1,68 @@
+<!--login.html es la página donde el usuario escribe su email y su contraseña para acceder al sistema-->
+
+{% extends "base.html" %}
+{# Indica que este archivo hereda la estructura principal definida en base.html #}
+
+{% block title %}Iniciar sesión{% endblock %}
+{# Define el título de la pestaña del navegador solo para esta página #}
+
+{% block content %}
+{# Inicio de la sección de contenido que se inserta dentro del bloque "content" de base.html #}
+
+<div class="row justify-content-center">
+    <!-- Crea una fila de Bootstrap y centra el contenido -->
+    <div class="col-md-4">
+        <!-- Define una columna de ancho medio (4 columnas en pantallas medianas) -->
+
+        <div class="card shadow-sm">
+            <!-- Tarjeta con sombra suave (estilo Bootstrap) -->
+            <div class="card-body">
+                <!-- Contenido interno de la tarjeta -->
+
+                <h3 class="text-center mb-4">Iniciar sesión</h3>
+                <!-- Título centrado con margen inferior -->
+
+                {% if error %}
+                    <!-- Si Flask envía la variable 'error', se muestra un mensaje de alerta -->
+                    <div class="alert alert-danger">
+                        {{ error }}
+                        <!-- Muestra el texto del error (por ejemplo: "Credenciales incorrectas") -->
+                    </div>
+                {% endif %}
+
+                <form action="{{ url_for('login') }}" method="POST">
+                    <!-- Formulario que envía datos al endpoint /login mediante POST -->
+                    <!-- url_for('login') asegura que siempre apunta a la ruta correcta -->
+
+                    <!-- Email -->
+                    <div class="mb-3">
+                        <!-- Contenedor con margen inferior -->
+                        <label class="form-label">Correo electrónico</label>
+                        <!-- Etiqueta descriptiva -->
+                        <input type="email" name="email" class="form-control" required>
+                        <!-- Campo donde el usuario escribe su email -->
+                    </div>
+
+                    <!-- Contraseña -->
+                    <div class="mb-3">
+                        <label class="form-label">Contraseña</label>
+                        <input type="password" name="password" class="form-control" required>
+                        <!-- Campo de contraseña (oculta el texto mientras se escribe) -->
+                    </div>
+
+                    <!-- Botón -->
+                    <button class="btn btn-primary w-100" type="submit">
+                        <!-- Botón azul que ocupa el 100% del ancho -->
+                        Entrar
+                    </button>
+
+                </form>
+                
+            </div>
+        </div>
+
+    </div>
+</div>
+
+{% endblock %}
+{# Final del bloque de contenido que reemplaza al de base.html #}
